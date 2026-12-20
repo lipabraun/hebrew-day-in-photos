@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#26236b" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1020" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="היום לפני שנה" />
+<title>היום לפני שנה</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2326236b'/%3E%3Ccircle cx='32' cy='34' r='17' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M32 24v10l7 5' fill='none' stroke='%23ffb340' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 12h36' stroke='%23ffb340' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#eceef5;
+    --surface:#ffffff;
+    --surface-2:#f4f5fa;
+    --ink:#171a2e;
+    --ink-soft:#565b78;
+    --line:#dde0ee;
+    --brand:#26236b;
+    --brand-2:#3d34a8;
+    --accent:#e8890c;
+    --accent-ink:#ffffff;
+    --note-bg:#fdf3e2;
+    --note-ink:#7a4a06;
+    --note-line:#f0d9ae;
+    --nav-bg:rgba(255,255,255,.92);
+    --shadow:0 2px 10px rgba(23,26,46,.08), 0 1px 3px rgba(23,26,46,.06);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1020;
+      --surface:#181c33;
+      --surface-2:#1f2442;
+      --ink:#f2f3fa;
+      --ink-soft:#a7abc6;
+      --line:#2b3054;
+      --brand:#2c2880;
+      --brand-2:#453cc4;
+      --accent:#f59a1d;
+      --note-bg:#33270f;
+      --note-ink:#f4cd8a;
+      --note-line:#5a4517;
+      --nav-bg:rgba(20,23,43,.94);
+      --shadow:0 2px 10px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Segoe UI", Roboto, "Noto Sans Hebrew", "Helvetica Neue", Arial, sans-serif;
+    padding-bottom:calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  }
+  .wrap{max-width:1120px; margin:0 auto; padding:18px 16px 8px;}
+  @media (min-width:760px){ .wrap{padding:28px 28px 12px;} }
+
+  /* ---------- מסך הבית ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(255,179,64,.28) 0 52px, transparent 53px),
+      radial-gradient(circle at 88% 90%, rgba(255,255,255,.14) 0 74px, transparent 75px),
+      linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+    color:#fff;
+    border-radius:28px;
+    padding:30px 24px 24px;
+    text-align:center;
+    box-shadow:var(--shadow);
+  }
+  .hero .kicker{font-size:1rem; opacity:.85; margin:0 0 6px; font-weight:600;}
+  .hero .big-date{
+    font-size:clamp(2.3rem, 7.5vw, 4rem);
+    font-weight:800; line-height:1.15; margin:0;
+    letter-spacing:-.01em;
+  }
+  .hero .sub-date{font-size:clamp(1.05rem, 3.4vw, 1.35rem); margin:10px 0 0; opacity:.92;}
+  .hero .badge{
+    display:inline-block; margin-top:14px; padding:5px 14px; border-radius:999px;
+    background:rgba(255,179,64,.22); border:1px solid rgba(255,179,64,.65);
+    color:#ffd9a0; font-size:.95rem; font-weight:700;
+  }
+  .day-nav{
+    display:flex; gap:10px; justify-content:center; margin-top:22px; flex-wrap:wrap;
+  }
+  .day-nav button{
+    appearance:none; border:1px solid rgba(255,255,255,.45);
+    background:rgba(255,255,255,.12); color:#fff;
+    font:inherit; font-size:1.05rem; font-weight:700;
+    min-height:54px; padding:10px 22px; border-radius:999px; cursor:pointer;
+    transition:background .15s ease, transform .1s ease;
+  }
+  .day-nav button:active{transform:scale(.96); background:rgba(255,255,255,.28);}
+  .day-nav button.today-btn{background:#ffb340; border-color:#ffb340; color:#3a2403;}
+  .day-nav button.today-btn:active{background:#ffbe5c;}
+  .midnight-note{
+    margin:16px auto 0; max-width:640px;
+    font-size:.98rem; line-height:1.55; opacity:.88;
+  }
+  /* כפתורי התמונות של היום המוצג עצמו, בתוך מסך הבית */
+  .hero-actions{
+    max-width:640px; margin:22px auto 0; text-align:start;
+    background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.28);
+    border-radius:18px; padding:4px 16px 16px;
+  }
+  .hero-actions .action-label{color:rgba(255,255,255,.92);}
+  .hero-actions .app-btn{color:#fff; border-color:rgba(255,255,255,.6);}
+  .hero-actions .app-btn:active{background:rgba(255,255,255,.2);}
+
+  .section-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+    margin:30px 4px 14px; flex-wrap:wrap;
+  }
+  .section-head h2{font-size:1.45rem; margin:0;}
+  .section-head .count{color:var(--ink-soft); font-size:1rem;}
+
+  /* ---------- כרטיסי שנים ---------- */
+  .cards{
+    display:grid; gap:16px;
+    grid-template-columns:1fr;
+  }
+  @media (min-width:640px){ .cards{grid-template-columns:1fr 1fr;} }
+  @media (min-width:1020px){ .cards{grid-template-columns:1fr 1fr 1fr;} }
+  .card{
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:var(--radius); padding:20px;
+    box-shadow:var(--shadow);
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .card-top{display:flex; justify-content:space-between; align-items:baseline; gap:10px;}
+  .ago{font-size:1.3rem; font-weight:800; color:var(--brand-2);}
+  @media (prefers-color-scheme: dark){ .ago{color:#b9b3ff;} }
+  .gyear{font-size:1.05rem; font-weight:700; color:var(--ink-soft); direction:ltr; unicode-bidi:embed;}
+  .hdate{font-size:1.55rem; font-weight:800; line-height:1.25;}
+  .gdate{font-size:1.05rem; color:var(--ink-soft);}
+  .note{
+    margin-top:8px; padding:10px 14px; border-radius:12px;
+    background:var(--note-bg); border:1px solid var(--note-line); color:var(--note-ink);
+    font-size:.98rem; line-height:1.5;
+  }
+  .actions{display:flex; gap:8px; margin-top:8px;}
+  .action-label{
+    margin-top:14px; font-size:.92rem; font-weight:800; color:var(--ink-soft);
+  }
+  .action-label .hint{font-weight:600;}
+  .btn{
+    flex:1; display:flex; align-items:center; justify-content:center; text-align:center;
+    min-height:58px; padding:10px 6px; border-radius:14px;
+    font-size:1.02rem; font-weight:800; text-decoration:none; line-height:1.25;
+    transition:transform .1s ease, filter .15s ease, background .15s ease;
+  }
+  .btn:active{transform:scale(.96);}
+  .btn.primary{background:var(--accent); color:var(--accent-ink);}
+  .btn.primary:active{filter:brightness(1.12);}
+  .btn.secondary{background:var(--surface-2); color:var(--ink); border:1.5px solid var(--line);}
+  .btn.secondary:active{background:var(--line);}
+  .btn.small{min-height:50px; font-size:1rem; font-weight:700;}
+  .extra-link{margin-top:10px; font-size:.98rem; color:var(--ink-soft); line-height:1.6;}
+  .extra-link a{color:var(--brand-2); font-weight:700; padding:6px 2px;}
+  @media (prefers-color-scheme: dark){ .extra-link a{color:#b9b3ff;} }
+  .app-btn{
+    appearance:none; flex:1; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    min-height:54px; padding:10px 6px; border-radius:14px; line-height:1.25;
+    background:none; color:var(--brand-2); border:1.5px dashed var(--line);
+    font:inherit; font-size:.98rem; font-weight:800;
+    transition:transform .1s ease, background .15s ease;
+  }
+  @media (prefers-color-scheme: dark){ .app-btn{color:#b9b3ff;} }
+  .app-btn:active{transform:scale(.97); background:var(--surface-2);}
+  .toast{
+    position:fixed; inset-inline:16px; z-index:80; max-width:560px; margin:0 auto;
+    bottom:calc(84px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    background:var(--ink); color:var(--bg);
+    padding:16px 18px; border-radius:16px; box-shadow:var(--shadow);
+    font-size:1.05rem; font-weight:700; line-height:1.55; text-align:center;
+    opacity:0; pointer-events:none; transform:translateY(8px);
+    transition:opacity .18s ease, transform .18s ease;
+  }
+  .toast.show{opacity:1; transform:none;}
+  .toast .copied-date{direction:ltr; unicode-bidi:embed;}
+  .card.missing{background:var(--surface-2); border-style:dashed;}
+  .card.missing .hdate{color:var(--ink-soft);}
+
+  .more-row{text-align:center; margin:26px 0 6px;}
+  .more-btn{
+    appearance:none; font:inherit; font-size:1.1rem; font-weight:800;
+    min-height:58px; padding:12px 34px; border-radius:999px; cursor:pointer;
+    background:var(--surface); color:var(--ink); border:1.5px solid var(--line);
+    box-shadow:var(--shadow);
+    transition:transform .1s ease, background .15s ease;
+  }
+  .more-btn:active{transform:scale(.96); background:var(--surface-2);}
+
+  /* ---------- בחירת תאריך ---------- */
+  .panel{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px 20px; box-shadow:var(--shadow); margin-top:6px;
+  }
+  .panel h2{margin:0 0 6px; font-size:1.5rem;}
+  .panel p{color:var(--ink-soft); line-height:1.6; margin:0 0 18px; font-size:1.02rem;}
+  .pick-grid{display:grid; gap:14px; grid-template-columns:1fr 1fr;}
+  @media (min-width:640px){ .pick-grid{grid-template-columns:1fr 1.4fr 1fr;} }
+  .field{display:flex; flex-direction:column; gap:7px;}
+  .field label{font-weight:700; font-size:1rem;}
+  .field select, .field input{
+    font:inherit; font-size:1.15rem; min-height:58px; padding:10px 14px;
+    border-radius:14px; border:1.5px solid var(--line);
+    background:var(--surface-2); color:var(--ink); width:100%;
+  }
+  .field input[type="number"]{direction:ltr; text-align:center;}
+  .pick-actions{margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;}
+  .pick-actions .btn{flex:1 1 200px; border:none; cursor:pointer; font-family:inherit;}
+  .divider{display:flex; align-items:center; gap:14px; margin:26px 0 18px; color:var(--ink-soft); font-weight:700;}
+  .divider::before,.divider::after{content:""; flex:1; height:1px; background:var(--line);}
+  .error{
+    display:none; margin-top:16px; padding:12px 16px; border-radius:12px;
+    background:var(--note-bg); border:1px solid var(--note-line); color:var(--note-ink);
+    font-size:1rem; line-height:1.55;
+  }
+  .error.show{display:block;}
+
+  /* ---------- הסבר ---------- */
+  .help h3{font-size:1.2rem; margin:26px 0 8px;}
+  .help h3:first-of-type{margin-top:4px;}
+  .help p, .help li{line-height:1.7; font-size:1.05rem; color:var(--ink);}
+  .help p{margin:0 0 10px;}
+  .help ul{margin:0 0 10px; padding-inline-start:22px;}
+  .help .soft{color:var(--ink-soft);}
+
+  /* ---------- ניווט תחתון ---------- */
+  .bottom-nav{
+    position:fixed; inset-inline:0; bottom:0; z-index:50;
+    background:var(--nav-bg);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  .bottom-nav .inner{
+    max-width:640px; margin:0 auto; display:flex;
+  }
+  .bottom-nav button{
+    flex:1; appearance:none; border:none; background:none; cursor:pointer;
+    font:inherit; color:var(--ink-soft);
+    display:flex; flex-direction:column; align-items:center; gap:3px;
+    padding:10px 4px 8px; min-height:64px;
+    font-size:.95rem; font-weight:700;
+    transition:color .15s ease, transform .1s ease;
+  }
+  .bottom-nav button svg{width:26px; height:26px;}
+  .bottom-nav button:active{transform:scale(.94);}
+  .bottom-nav button.active{color:var(--brand-2);}
+  @media (prefers-color-scheme: dark){ .bottom-nav button.active{color:#b9b3ff;} }
+
+  .view{display:none;}
+  .view.active{display:block; animation:fade .18s ease;}
+  @keyframes fade{from{opacity:0} to{opacity:1}}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== מסך ראשי ===== -->
+  <main id="view-home" class="view active">
+    <section class="hero" aria-label="התאריך הנבחר">
+      <p class="kicker" id="hero-kicker">היום</p>
+      <h1 class="big-date" id="hero-hebrew">…</h1>
+      <p class="sub-date" id="hero-gregorian">…</p>
+      <div id="hero-badge"></div>
+      <div class="day-nav">
+        <button type="button" id="btn-prev">› היום הקודם</button>
+        <button type="button" id="btn-today" class="today-btn">היום</button>
+        <button type="button" id="btn-next">היום הבא ‹</button>
+      </div>
+      <div class="hero-actions" id="hero-actions" aria-label="התמונות של היום המוצג"></div>
+      <p class="midnight-note">היום כאן מתחלף בחצות, אבל היום העברי מתחיל בערב שלפניו. «ליל היום» פותח את היום שלפני ועד היום עצמו, כדי לתפוס את הערב שפותח את היום, ו«עם הלילה» פותח את היום ואת היום שאחריו, כדי לתפוס את מוצאי היום. כל טווח כולל גם את היום השכן כולו, כי גוגל פוטוס מתעלמת מהשעות.</p>
+    </section>
+
+    <div class="section-head">
+      <h2>אותו יום בשנים קודמות</h2>
+      <span class="count" id="cards-count"></span>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="more-row">
+      <button type="button" class="more-btn" id="btn-more">הצג עוד שנים</button>
+    </div>
+  </main>
+
+  <!-- ===== בחירת תאריך ===== -->
+  <section id="view-pick" class="view" aria-label="בחירת תאריך אחר">
+    <div class="panel">
+      <h2>תאריך עברי אחר</h2>
+      <p>בחר יום, חודש ושנה עברית, ותראה את היום עצמו עם הכפתורים שלו למעלה, ואת אותו יום בכל השנים שלפניו למטה.</p>
+      <div class="pick-grid">
+        <div class="field">
+          <label for="pick-day">יום</label>
+          <select id="pick-day"></select>
+        </div>
+        <div class="field">
+          <label for="pick-month">חודש</label>
+          <select id="pick-month"></select>
+        </div>
+        <div class="field">
+          <label for="pick-year">שנה עברית</label>
+          <input id="pick-year" type="number" inputmode="numeric" min="5000" max="6000" step="1" />
+        </div>
+      </div>
+      <div class="error" id="pick-error" role="alert"></div>
+      <div class="pick-actions">
+        <button type="button" class="btn primary" id="btn-pick-go">הצג את היום הזה</button>
+      </div>
+
+      <div class="divider">או לפי תאריך לועזי</div>
+      <div class="pick-grid" style="grid-template-columns:1fr;">
+        <div class="field">
+          <label for="pick-greg">תאריך לועזי</label>
+          <input id="pick-greg" type="date" />
+        </div>
+      </div>
+      <div class="pick-actions">
+        <button type="button" class="btn secondary" id="btn-pick-greg">הצג לפי התאריך הלועזי</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== הסבר ===== -->
+  <section id="view-help" class="view" aria-label="הסבר">
+    <div class="panel help">
+      <h2>איך זה עובד</h2>
+      <p>הדף מחשב את התאריך העברי של היום לפי שעון המכשיר, ומציג כרטיס לכל שנה אחורה. גם ליום שמוצג בגדול למעלה יש את אותם כפתורים בדיוק, בין אם זה היום, יום שבחרת ידנית, או יום שהגעת אליו עם «היום הקודם» ו«היום הבא». הרשימה למטה מתחילה מהשנה שלפניו, אז הוא לא מופיע פעמיים. לחיצה על כפתור פותחת חיפוש בגוגל פוטוס ליום הלועזי שבו חל אותו תאריך עברי באותה שנה.</p>
+
+      <h3>הכפתורים למעלה ובכל כרטיס</h3>
+      <ul>
+        <li><strong>ליל היום</strong> — היום הלועזי שלפני ועד היום עצמו, כטווח אחד. היום העברי מתחיל בערב, אבל גוגל פוטוס חותכת בחצות, אז הערב שפותח את היום (התוועדות של ליל היום, למשל) יושב בסוף היום הלועזי הקודם. הטווח כולל גם את כל היום שלפני, כי פוטוס מתעלמת מהשעות בחיפוש, והליל נמצא בסופו.</li>
+        <li><strong>היום המדויק</strong> — רק היום עצמו לבדו, מחצות עד חצות.</li>
+        <li><strong>עם הלילה</strong> — שני הימים יחד, היום והיום שאחריו, כטווח אחד. ככה הלילה שאחרי חצות (התוועדות שנגמרה מאוחר, למשל) נשאר עם היום שלו, אבל הטווח כולל גם את כל היום שאחרי, כי גוגל פוטוס מתעלמת מהשעות בחיפוש. גוגל פוטוס מקבצת תמונות שלפני 4 לפנות בוקר ליום הקודם, ולכן בחיפוש המדויק עלולות להופיע גם תמונות מהלילה שלפני.</li>
+      </ul>
+      <p>הסדר הוא כרונולוגי מימין לשמאל: ליל היום, היום המדויק, עם הלילה. כל אפשרות מופיעה פעמיים, באותה עמודה: בשורה העליונה בדפדפן, ובשורה התחתונה, במסגרת מקווקוות, באפליקציית גוגל פוטוס.</p>
+
+      <h3>העתק ופתח באפליקציה</h3>
+      <p>אפליקציית גוגל פוטוס לא מקבלת חיפוש שמגיע בקישור, ולכן כפתורי האפליקציה עושים שני דברים בלחיצה אחת: מעתיקים את החיפוש ללוח, ואז פותחים את האפליקציה. שם נשאר רק להדביק בשורת החיפוש. אם האפליקציה לא נפתחת, החיפוש עדיין בלוח, והדף יראה לך בדיוק מה הועתק.</p>
+      <p>מה בדוק ומה לא: התאריך הבודד באפליקציה כבר הוכח ועבד, וגם קישור הטווח של היומיים בדפדפן בדוק. אבל הדבקת טווח, למשל <span dir="ltr">30 December 2025 to 31 December 2025</span>, בשורת החיפוש של האפליקציה עוד לא נבדקה, אז שני כפתורי הטווח בשורת האפליקציה, «ליל היום» ו«עם הלילה», הם הדבר היחיד כאן שצריך מבחן אמיתי בטאבלט.</p>
+
+      <h3>אדר בשנים מעוברות</h3>
+      <p>בשנה מעוברת יש אדר א׳ ואדר ב׳. אם היום הוא באדר של שנה רגילה, הכרטיס של שנה מעוברת מראה את אדר ב׳ (האדר העיקרי, שבו פורים), עם קישור נוסף גם לאדר א׳. אם היום הוא באדר א׳ או באדר ב׳, הכרטיס של שנה רגילה מראה את האדר היחיד שיש בה, ומציין זאת על הכרטיס.</p>
+
+      <h3>ל׳ בחשוון ול׳ בכסלו</h3>
+      <p>הימים האלה לא קיימים בכל שנה. כשאין יום כזה בשנה מסוימת, הכרטיס מסביר זאת ואינו מקשר ליום שגוי; אפשר לפתוח ממנו את היום שלפניו או שאחריו, כשהם מסומנים בבירור.</p>
+
+      <h3>כמו אפליקציה במסך הבית</h3>
+      <p>ב-Chrome אפשר להוסיף את הדף למסך הבית מתפריט הדפדפן (הוספה למסך הבית), ואז הוא ייפתח מהסמל שלו כמו אפליקציה. הדף עצמו עובד גם בלי אינטרנט; רק פתיחת התמונות בגוגל פוטוס צריכה חיבור.</p>
+
+      <h3>אם הקישור נפתח באפליקציית פוטוס</h3>
+      <p>החיפוש לפי תאריך עובד בגרסת הדפדפן של גוגל פוטוס. אם לחיצה על כפתור פותחת את האפליקציה ומגיעה לשורת חיפוש ריקה, צריך לכבות בהגדרות היישום של גוגל פוטוס את «פתח קישורים נתמכים», כדי שקישורי פוטוס ייפתחו בדפדפן.</p>
+
+      <p class="soft">גבול היום כאן הוא חצות, לפי שעון המכשיר.</p>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<nav class="bottom-nav" aria-label="ניווט ראשי">
+  <div class="inner">
+    <button type="button" id="nav-home" class="active" aria-label="היום">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+      היום
+    </button>
+    <button type="button" id="nav-pick" aria-label="בחירת תאריך">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      תאריך אחר
+    </button>
+    <button type="button" id="nav-help" aria-label="הסבר">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg>
+      הסבר
+    </button>
+  </div>
+</nav>
+
+<script>
+"use strict";
+/*CALENDAR-START*/
+/* ===== לוח עברי: חישוב מלא ומובנה, בלי שום תלות חיצונית =====
+   חודשים במספור המסורתי: ניסן=1 … תשרי=7 … אדר=12, אדר ב׳=13.
+   RD = מספר היום הרציף, כש־1 הוא 1 בינואר שנה 1 (יום שני). */
+var HEBREW_EPOCH = -1373427;
+
+function isGregLeap(y){ return (y % 4 === 0) && (y % 100 !== 0 || y % 400 === 0); }
+
+function gregToRD(y, m, d){
+  var prior = y - 1;
+  return 365 * prior
+    + Math.floor(prior / 4) - Math.floor(prior / 100) + Math.floor(prior / 400)
+    + Math.floor((367 * m - 362) / 12)
+    + (m <= 2 ? 0 : (isGregLeap(y) ? -1 : -2))
+    + d;
+}
+
+function rdToGreg(rd){
+  var d0 = rd - 1;
+  var n400 = Math.floor(d0 / 146097), d1 = d0 % 146097;
+  var n100 = Math.floor(d1 / 36524),  d2 = d1 % 36524;
+  var n4   = Math.floor(d2 / 1461),   d3 = d2 % 1461;
+  var n1   = Math.floor(d3 / 365),    d4 = d3 % 365;
+  var year = 400 * n400 + 100 * n100 + 4 * n4 + n1;
+  if (n100 === 4 || n1 === 4) return { year: year, month: 12, day: 31 };
+  year += 1;
+  var correction = rd < gregToRD(year, 3, 1) ? 0 : (isGregLeap(year) ? 1 : 2);
+  var month = Math.floor((12 * (d4 + correction) + 373) / 367);
+  var day = rd - gregToRD(year, month, 1) + 1;
+  return { year: year, month: month, day: day };
+}
+
+function hebrewLeap(year){ return ((7 * year + 1) % 19) < 7; }
+
+function hebrewElapsedDays(year){
+  var monthsElapsed = Math.floor((235 * year - 234) / 19);
+  var partsElapsed = 12084 + 13753 * monthsElapsed;
+  var day = monthsElapsed * 29 + Math.floor(partsElapsed / 25920);
+  if ((3 * (day + 1)) % 7 < 3) day += 1;
+  return day;
+}
+
+function hebrewNewYearDelay(year){
+  var ny0 = hebrewElapsedDays(year - 1);
+  var ny1 = hebrewElapsedDays(year);
+  var ny2 = hebrewElapsedDays(year + 1);
+  if (ny2 - ny1 === 356) return 2;
+  if (ny1 - ny0 === 382) return 1;
+  return 0;
+}
+
+function hebrewYearDays(year){
+  /* אורך השנה בפועל, כולל דחיות ראש השנה: 353–355, ובמעוברת 383–385 */
+  return (hebrewElapsedDays(year + 1) + hebrewNewYearDelay(year + 1))
+       - (hebrewElapsedDays(year) + hebrewNewYearDelay(year));
+}
+
+/* אורך חודש עברי: חשוון וכסלו משתנים לפי סוג השנה */
+function hebrewMonthDays(year, month){
+  if (month === 2 || month === 4 || month === 6 || month === 10 || month === 13) return 29;
+  if (month === 12 && !hebrewLeap(year)) return 29;               /* אדר רגיל */
+  if (month === 8 && hebrewYearDays(year) % 10 !== 5) return 29;  /* חשוון חסר */
+  if (month === 9 && hebrewYearDays(year) % 10 === 3) return 29;  /* כסלו חסר */
+  return 30;
+}
+
+/* סדר החודשים בתוך שנה, מתשרי */
+function hebrewMonthOrder(year){
+  var order = [7, 8, 9, 10, 11, 12];
+  if (hebrewLeap(year)) order.push(13);
+  return order.concat([1, 2, 3, 4, 5, 6]);
+}
+
+function hebrewToRD(year, month, day){
+  var rd = HEBREW_EPOCH + hebrewElapsedDays(year) + hebrewNewYearDelay(year) + day - 1;
+  var order = hebrewMonthOrder(year);
+  for (var i = 0; i < order.length; i++){
+    if (order[i] === month) break;
+    rd += hebrewMonthDays(year, order[i]);
+  }
+  return rd;
+}
+
+function rdToHebrew(rd){
+  var year = Math.floor((rd - HEBREW_EPOCH) / 366) + 1;
+  while (rd >= hebrewToRD(year + 1, 7, 1)) year += 1;
+  while (rd < hebrewToRD(year, 7, 1)) year -= 1;
+  var order = hebrewMonthOrder(year);
+  var month = order[order.length - 1];
+  for (var i = 0; i < order.length; i++){
+    var m = order[i];
+    if (rd < hebrewToRD(year, m, 1) + hebrewMonthDays(year, m)){ month = m; break; }
+  }
+  return { year: year, month: month, day: rd - hebrewToRD(year, month, 1) + 1 };
+}
+/*CALENDAR-END*/
+
+/* ===== שמות ומספרים בעברית ===== */
+var MONTH_NAMES = {
+  1:"ניסן", 2:"אייר", 3:"סיון", 4:"תמוז", 5:"אב", 6:"אלול",
+  7:"תשרי", 8:"חשון", 9:"כסלו", 10:"טבת", 11:"שבט", 12:"אדר", 13:"אדר ב׳"
+};
+function monthName(year, month){
+  if (month === 12 && hebrewLeap(year)) return "אדר א׳";
+  return MONTH_NAMES[month];
+}
+var WEEKDAYS = ["יום ראשון","יום שני","יום שלישי","יום רביעי","יום חמישי","יום שישי","שבת"];
+var GREG_MONTHS_HE = ["בינואר","בפברואר","במרץ","באפריל","במאי","ביוני","ביולי","באוגוסט","בספטמבר","באוקטובר","בנובמבר","בדצמבר"];
+var GREG_MONTHS_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+/* מספר בגימטריה, עם ט״ו וט״ז */
+function hebrewNumeral(n){
+  var ones = ["","א","ב","ג","ד","ה","ו","ז","ח","ט"];
+  var tens = ["","י","כ","ל","מ","נ","ס","ע","פ","צ"];
+  var s = "";
+  while (n >= 400){ s += "ת"; n -= 400; }
+  if (n >= 300){ s += "ש"; n -= 300; }
+  else if (n >= 200){ s += "ר"; n -= 200; }
+  else if (n >= 100){ s += "ק"; n -= 100; }
+  if (n === 15) s += "טו";
+  else if (n === 16) s += "טז";
+  else { s += tens[Math.floor(n / 10)] + ones[n % 10]; }
+  if (s.length === 1) return s + "׳";
+  return s.slice(0, -1) + "״" + s.slice(-1);
+}
+function hebrewDateText(h){
+  return hebrewNumeral(h.day) + " ב" + monthName(h.year, h.month) + " " + hebrewNumeral(h.year % 1000);
+}
+function gregDateText(g){
+  var wd = new Date(Date.UTC(g.year, g.month - 1, g.day)).getUTCDay();
+  return WEEKDAYS[wd] + ", " + g.day + " " + GREG_MONTHS_HE[g.month - 1] + " " + g.year;
+}
+
+/* ===== קישורי גוגל פוטוס, בדיוק בצורות שנבדקו על הטאבלט ===== */
+function photosExactUrl(g){
+  var q = GREG_MONTHS_EN[g.month - 1] + " " + g.day + ", " + g.year;
+  return "https://photos.google.com/search/" + encodeURIComponent(q);
+}
+function nextGregorian(g){
+  return rdToGreg(gregToRD(g.year, g.month, g.day) + 1);
+}
+function prevGregorian(g){
+  return rdToGreg(gregToRD(g.year, g.month, g.day) - 1);
+}
+function photosRangeBetweenUrl(a, b){
+  var q = GREG_MONTHS_EN[a.month - 1] + " " + a.day + ", " + a.year
+        + " to " + GREG_MONTHS_EN[b.month - 1] + " " + b.day + ", " + b.year;
+  return "https://photos.google.com/search/" + encodeURIComponent(q);
+}
+/* שני הימים יחד, כטווח: כולל את הלילה שאחרי חצות וגם את כל היום שאחרי.
+   זו צורת הקישור שנבדקה על הטאבלט, למשל December 30, 2025 to December 31, 2025 */
+function photosRangeUrl(g){
+  return photosRangeBetweenUrl(g, nextGregorian(g));
+}
+/* ליל היום: הטווח ההפוך, מהיום הלועזי שלפני ועד היום עצמו.
+   הערב שפותח את היום העברי יושב בסוף היום הלועזי הקודם, כי פוטוס חותכת בחצות. */
+function photosEveUrl(g){
+  return photosRangeBetweenUrl(prevGregorian(g), g);
+}
+
+/* תאריך להדבקה בשורת החיפוש של האפליקציה: יום, שם חודש, שנה.
+   שם החודש מונע בלבול בין יום לחודש, והסדר הוא יום־חודש־שנה כמו שהמשתמש מעדיף. */
+function searchDateText(g){
+  return g.day + " " + GREG_MONTHS_EN[g.month - 1] + " " + g.year;
+}
+/* טווח היומיים להדבקה באפליקציה, באותה צורת תאריך שעבדה ליום הבודד.
+   הדבקת טווח באפליקציה עצמה עוד לא נבדקה. */
+function searchRangeText(g){
+  return searchDateText(g) + " to " + searchDateText(nextGregorian(g));
+}
+function searchEveText(g){
+  return searchDateText(prevGregorian(g)) + " to " + searchDateText(g);
+}
+
+/* ===== מצב הדף ===== */
+var PAGE_SIZE = 25;
+var MAX_YEARS = 100;
+var shownYears = PAGE_SIZE;
+var selected = null;      /* {year, month, day} עברי */
+var viewingToday = true;
+
+function todayHebrew(){
+  var now = new Date();
+  return rdToHebrew(gregToRD(now.getFullYear(), now.getMonth() + 1, now.getDate()));
+}
+function sameHebrew(a, b){ return a.year === b.year && a.month === b.month && a.day === b.day; }
+
+function agoText(n){
+  if (n === 1) return "לפני שנה";
+  if (n === 2) return "לפני שנתיים";
+  return "לפני " + n + " שנים";
+}
+
+/* אותם כפתורים בדיוק ליום המוצג למעלה ולכל שנה ברשימה,
+   כדי שהם לא ייפרדו זה מזה בעריכה עתידית */
+function photoActionsHtml(g){
+  return '<div class="action-label">בדפדפן</div>'
+    + '<div class="actions">'
+    +   '<a class="btn secondary" href="' + photosEveUrl(g) + '">ליל היום</a>'
+    +   '<a class="btn primary" href="' + photosExactUrl(g) + '">היום המדויק</a>'
+    +   '<a class="btn secondary" href="' + photosRangeUrl(g) + '">עם הלילה</a>'
+    + '</div>'
+    + '<div class="action-label">באפליקציה <span class="hint">— מעתיק ופותח, נשאר להדביק</span></div>'
+    + '<div class="actions">'
+    +   '<button type="button" class="app-btn" data-copy-date="' + searchEveText(g) + '">ליל היום</button>'
+    +   '<button type="button" class="app-btn" data-copy-date="' + searchDateText(g) + '">היום המדויק</button>'
+    +   '<button type="button" class="app-btn" data-copy-date="' + searchRangeText(g) + '">עם הלילה</button>'
+    + '</div>';
+}
+
+/* בניית כרטיס לשנה אחת אחורה, עם טיפול גלוי באדר ובימים חסרים */
+function cardHtml(n){
+  var targetYear = selected.year - n;
+  var month = selected.month;
+  var day = selected.day;
+  var note = "";
+  var extra = "";
+
+  if (month === 12 && !hebrewLeap(selected.year) && hebrewLeap(targetYear)){
+    /* היום באדר רגיל, והשנה ההיא מעוברת: העיקרי הוא אדר ב׳ */
+    month = 13;
+    note = "בשנה ההיא היו שני אדרים. הכרטיס מראה את אדר ב׳, האדר העיקרי.";
+    var adarA = rdToGreg(hebrewToRD(targetYear, 12, day));
+    extra = '<div class="extra-link">אפשר לראות גם את ' + hebrewNumeral(day) + " באדר א׳: "
+      + '<a href="' + photosEveUrl(adarA) + '">ליל היום באדר א׳</a> · '
+      + '<a href="' + photosExactUrl(adarA) + '">היום המדויק באדר א׳</a> · '
+      + '<a href="' + photosRangeUrl(adarA) + '">עם הלילה באדר א׳</a></div>';
+  } else if ((month === 12 || month === 13) && hebrewLeap(selected.year) && !hebrewLeap(targetYear)){
+    note = "בשנה ההיא היה אדר אחד בלבד, והכרטיס מראה אותו.";
+    month = 12;
+  }
+
+  var monthDays = hebrewMonthDays(targetYear, month);
+  if (day > monthDays){
+    /* ל׳ בחשון / ל׳ בכסלו / ל׳ באדר א׳ שלא קיים בשנה ההיא */
+    var wanted = hebrewNumeral(day) + " ב" + monthName(targetYear, month) + " " + hebrewNumeral(targetYear % 1000);
+    var before = rdToGreg(hebrewToRD(targetYear, month, monthDays));
+    var afterRd = hebrewToRD(targetYear, month, monthDays) + 1;
+    var afterH = rdToHebrew(afterRd);
+    var after = rdToGreg(afterRd);
+    return '<article class="card missing">'
+      + '<div class="card-top"><span class="ago">' + agoText(n) + '</span></div>'
+      + '<div class="hdate">' + wanted + '</div>'
+      + '<div class="note">היום הזה לא היה קיים בשנה ההיא, כי ב' + monthName(targetYear, month)
+      + ' היו אז ' + monthDays + ' ימים בלבד. לכן אין כאן קישור ליום עצמו.</div>'
+      + '<div class="actions">'
+      +   '<a class="btn secondary small" href="' + photosExactUrl(before) + '">'
+      +     hebrewNumeral(monthDays) + " ב" + monthName(targetYear, month) + " (היום שלפני)</a>"
+      +   '<a class="btn secondary small" href="' + photosExactUrl(after) + '">'
+      +     hebrewNumeral(afterH.day) + " ב" + monthName(afterH.year, afterH.month) + " (היום שאחרי)</a>"
+      + '</div></article>';
+  }
+
+  var h = { year: targetYear, month: month, day: day };
+  var g = rdToGreg(hebrewToRD(targetYear, month, day));
+  return '<article class="card">'
+    + '<div class="card-top"><span class="ago">' + agoText(n) + '</span>'
+    + '<span class="gyear">' + g.year + '</span></div>'
+    + '<div class="hdate">' + hebrewDateText(h) + '</div>'
+    + '<div class="gdate">' + gregDateText(g) + '</div>'
+    + (note ? '<div class="note">' + note + '</div>' : '')
+    + photoActionsHtml(g)
+    + extra
+    + '</article>';
+}
+
+function render(){
+  var g = rdToGreg(hebrewToRD(selected.year, selected.month, selected.day));
+  document.getElementById("hero-kicker").textContent = viewingToday ? "היום" : "היום הנבחר";
+  document.getElementById("hero-hebrew").textContent = hebrewDateText(selected);
+  document.getElementById("hero-gregorian").textContent = gregDateText(g);
+  document.getElementById("hero-badge").innerHTML =
+    viewingToday ? "" : '<span class="badge">זה לא היום — לחץ «היום» כדי לחזור</span>';
+  /* היום המוצג עצמו מקבל את אותם כפתורים, כאן למעלה.
+     הרשימה למטה מתחילה מ־n=1, אז השנה המוצגת לא מופיעה פעמיים. */
+  document.getElementById("hero-actions").innerHTML = photoActionsHtml(g);
+  document.getElementById("cards-count").textContent =
+    "מראה " + shownYears + " שנים אחורה, עד " + hebrewNumeral((selected.year - shownYears) % 1000);
+
+  var html = "";
+  for (var n = 1; n <= shownYears; n++) html += cardHtml(n);
+  document.getElementById("cards").innerHTML = html;
+
+  var more = document.getElementById("btn-more");
+  more.textContent = shownYears >= MAX_YEARS ? "הצג פחות שנים" : "הצג עוד שנים";
+}
+
+function setSelected(h, isToday){
+  selected = h;
+  viewingToday = !!isToday;
+  shownYears = PAGE_SIZE;
+  render();
+}
+
+/* ===== ניווט בין ימים ===== */
+document.getElementById("btn-prev").addEventListener("click", function(){
+  var h = rdToHebrew(hebrewToRD(selected.year, selected.month, selected.day) - 1);
+  setSelected(h, sameHebrew(h, todayHebrew()));
+});
+document.getElementById("btn-next").addEventListener("click", function(){
+  var h = rdToHebrew(hebrewToRD(selected.year, selected.month, selected.day) + 1);
+  setSelected(h, sameHebrew(h, todayHebrew()));
+});
+document.getElementById("btn-today").addEventListener("click", function(){
+  setSelected(todayHebrew(), true);
+});
+document.getElementById("btn-more").addEventListener("click", function(){
+  shownYears = shownYears >= MAX_YEARS ? PAGE_SIZE : Math.min(MAX_YEARS, shownYears + PAGE_SIZE);
+  render();
+});
+
+/* אם הדף נשאר פתוח מעבר לחצות, היום מתעדכן מעצמו */
+setInterval(function(){
+  if (viewingToday && !sameHebrew(selected, todayHebrew())) setSelected(todayHebrew(), true);
+}, 60000);
+
+/* ===== מעבר בין מסכים ===== */
+var views = { home: "view-home", pick: "view-pick", help: "view-help" };
+function showView(name){
+  for (var key in views){
+    document.getElementById(views[key]).classList.toggle("active", key === name);
+    document.getElementById("nav-" + key).classList.toggle("active", key === name);
+  }
+  window.scrollTo(0, 0);
+}
+document.getElementById("nav-home").addEventListener("click", function(){ showView("home"); });
+document.getElementById("nav-pick").addEventListener("click", function(){ syncPicker(); showView("pick"); });
+document.getElementById("nav-help").addEventListener("click", function(){ showView("help"); });
+
+/* ===== בחירת תאריך עברי ===== */
+var pickDay = document.getElementById("pick-day");
+var pickMonth = document.getElementById("pick-month");
+var pickYear = document.getElementById("pick-year");
+var pickError = document.getElementById("pick-error");
+
+function fillPickerDays(){
+  var year = parseInt(pickYear.value, 10);
+  var month = parseInt(pickMonth.value, 10);
+  var max = (year && month) ? hebrewMonthDays(year, month) : 30;
+  var current = parseInt(pickDay.value, 10) || selected.day;
+  var html = "";
+  for (var d = 1; d <= max; d++){
+    html += '<option value="' + d + '"' + (d === Math.min(current, max) ? " selected" : "") + '>'
+      + hebrewNumeral(d) + " (" + d + ")</option>";
+  }
+  pickDay.innerHTML = html;
+}
+function fillPickerMonths(){
+  var year = parseInt(pickYear.value, 10) || selected.year;
+  var current = parseInt(pickMonth.value, 10) || selected.month;
+  if (current === 13 && !hebrewLeap(year)) current = 12;
+  var order = hebrewMonthOrder(year);
+  var html = "";
+  for (var i = 0; i < order.length; i++){
+    var m = order[i];
+    html += '<option value="' + m + '"' + (m === current ? " selected" : "") + '>'
+      + monthName(year, m) + "</option>";
+  }
+  pickMonth.innerHTML = html;
+  fillPickerDays();
+}
+function syncPicker(){
+  pickYear.value = selected.year;
+  pickMonth.value = selected.month;
+  fillPickerMonths();
+  pickDay.value = selected.day;
+  pickError.classList.remove("show");
+  var g = rdToGreg(hebrewToRD(selected.year, selected.month, selected.day));
+  var pad = function(x){ return (x < 10 ? "0" : "") + x; };
+  document.getElementById("pick-greg").value = g.year + "-" + pad(g.month) + "-" + pad(g.day);
+}
+pickYear.addEventListener("change", fillPickerMonths);
+pickYear.addEventListener("input", fillPickerMonths);
+pickMonth.addEventListener("change", fillPickerDays);
+
+document.getElementById("btn-pick-go").addEventListener("click", function(){
+  var year = parseInt(pickYear.value, 10);
+  var month = parseInt(pickMonth.value, 10);
+  var day = parseInt(pickDay.value, 10);
+  if (!year || year < 5000 || year > 6000 || !month || !day){
+    pickError.textContent = "השנה העברית צריכה להיות מספר בין 5000 ל־6000, למשל " + selected.year + ".";
+    pickError.classList.add("show");
+    return;
+  }
+  if (day > hebrewMonthDays(year, month)){
+    pickError.textContent = "ב" + monthName(year, month) + " " + hebrewNumeral(year % 1000)
+      + " יש " + hebrewMonthDays(year, month) + " ימים בלבד, ולכן היום הזה לא קיים.";
+    pickError.classList.add("show");
+    return;
+  }
+  var h = { year: year, month: month, day: day };
+  setSelected(h, sameHebrew(h, todayHebrew()));
+  showView("home");
+});
+
+document.getElementById("btn-pick-greg").addEventListener("click", function(){
+  var v = document.getElementById("pick-greg").value;
+  var parts = v.split("-");
+  if (parts.length !== 3){
+    pickError.textContent = "בחר תאריך לועזי מהלוח.";
+    pickError.classList.add("show");
+    return;
+  }
+  var h = rdToHebrew(gregToRD(parseInt(parts[0], 10), parseInt(parts[1], 10), parseInt(parts[2], 10)));
+  setSelected(h, sameHebrew(h, todayHebrew()));
+  showView("home");
+});
+
+/* ===== העתק ופתח באפליקציה =====
+   האפליקציה זורקת חיפוש מקישור, וקישורי https נפתחים אצל המשתמש בדפדפן
+   כי הוא כיבה «פתח קישורים נתמכים». לכן פונים לחבילה במפורש ב־intent,
+   ומבקשים את מסך החיפוש שלה. ההעתקה קורית קודם, כדי שהיא תישאר
+   גם אם הפתיחה לא תעבוד. */
+var toastTimer = null;
+function showToast(html, ms){
+  var toast = document.getElementById("toast");
+  toast.innerHTML = html;
+  toast.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, ms || 6000);
+}
+function copyText(text){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).then(function(){ return true; },
+      function(){ return legacyCopy(text); });
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+function legacyCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.top = "-1000px";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  var ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+function handleAppButtonClick(event){
+  var btn = event.target.closest ? event.target.closest(".app-btn") : null;
+  if (!btn) return;
+  var text = btn.getAttribute("data-copy-date");
+  copyText(text).then(function(ok){
+    if (ok){
+      showToast('החיפוש הועתק: <span class="copied-date">' + text + '</span><br>מנסה לפתוח את גוגל פוטוס — שם רק מדביקים בשורת החיפוש.', 8000);
+    } else {
+      showToast('ההעתקה לא עבדה. החיפוש הוא: <span class="copied-date">' + text + '</span>', 10000);
+      return;
+    }
+    /* רגע קטן כדי שההודעה תיראה לפני המעבר לאפליקציה */
+    setTimeout(function(){
+      window.location.href =
+        "intent://photos.google.com/search#Intent;scheme=https;package=com.google.android.apps.photos;end";
+    }, 700);
+  });
+}
+document.getElementById("cards").addEventListener("click", handleAppButtonClick);
+document.getElementById("hero-actions").addEventListener("click", handleAppButtonClick);
+
+/* ===== התחלה ===== */
+setSelected(todayHebrew(), true);
+</script>
+<script>if("serviceWorker" in navigator && location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+</body>
+</html>
