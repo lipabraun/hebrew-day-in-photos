@@ -62,6 +62,19 @@
   }
   .wrap{max-width:1120px; margin:0 auto; padding:18px 16px 8px;}
   @media (min-width:760px){ .wrap{padding:28px 28px 12px;} }
+  .setup-note{
+    background:var(--note-bg); border:1px solid var(--note-line); color:var(--note-ink);
+    border-radius:18px; padding:18px 20px; margin-bottom:16px; line-height:1.65; font-size:1rem;
+  }
+  .setup-note h2{margin:0 0 6px; font-size:1.18rem;}
+  .setup-note p{margin:0 0 8px;}
+  .setup-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
+  .setup-actions a,.setup-actions button{
+    font:inherit; font-weight:800; min-height:50px; padding:10px 18px; border-radius:999px;
+    display:inline-flex; align-items:center; text-decoration:none; cursor:pointer;
+  }
+  .setup-actions a{background:var(--accent); color:var(--accent-ink);}
+  .setup-actions button{background:none; color:var(--note-ink); border:1.5px solid var(--note-line);}
 
   /* ---------- מסך הבית ---------- */
   .hero{
@@ -274,6 +287,16 @@
 
   <!-- ===== מסך ראשי ===== -->
   <main id="view-home" class="view active">
+    <section class="setup-note" id="setup-note" hidden aria-label="הערה על כפתורי הדפדפן">
+      <h2>רגע לפני שמתחילים</h2>
+      <p>ברוב הטלפונים ההגדרה «פתח קישורים נתמכים» של גוגל פוטוס דלוקה כברירת מחדל. במצב הזה כפתורי הדפדפן לא יעזרו, כי הם ייפתחו באפליקציית פוטוס והחיפוש ייזרק, ורק כפתורי האפליקציה עובדים, עם הדבקה בשורת החיפוש.</p>
+      <p>מי שרוצה גם את כפתורי הדפדפן צריך לכבות את ההגדרה פעם אחת: הגדרות ← אפליקציות ← גוגל פוטוס ← «פתח כברירת מחדל» ← כיבוי «פתח קישורים נתמכים». שמות התפריטים משתנים קצת בין יצרנים, אז המסלול המדויק אצלך עשוי להיראות מעט אחרת.</p>
+      <p>הכפתור כאן מנסה לקצר לך את הדרך להגדרות של גוגל פוטוס. זה ניסוי, כי לא בטוח שאנדרואיד מרשה לדף אינטרנט לפתוח את המסך הזה, ואם לא קורה כלום, פשוט עושים את המסלול הכתוב.</p>
+      <div class="setup-actions">
+        <a id="settings-link" href="intent:com.google.android.apps.photos#Intent;scheme=package;action=android.settings.APPLICATION_DETAILS_SETTINGS;end">נסה לפתוח את ההגדרות</a>
+        <button type="button" id="dismiss-setup">הבנתי, הסתר את ההודעה</button>
+      </div>
+    </section>
     <section class="hero" aria-label="התאריך הנבחר">
       <p class="kicker" id="hero-kicker">היום</p>
       <h1 class="big-date" id="hero-hebrew">…</h1>
@@ -854,6 +877,18 @@ function handleAppButtonClick(event){
 }
 document.getElementById("cards").addEventListener("click", handleAppButtonClick);
 document.getElementById("hero-actions").addEventListener("click", handleAppButtonClick);
+
+/* ===== הודעת ההגדרה, עם סגירה שנשמרת במכשיר ===== */
+(function(){
+  var note = document.getElementById("setup-note");
+  var dismissed = false;
+  try { dismissed = localStorage.getItem("setup-note-dismissed") === "1"; } catch (e) {}
+  if (!dismissed) note.hidden = false;
+  document.getElementById("dismiss-setup").addEventListener("click", function(){
+    note.hidden = true;
+    try { localStorage.setItem("setup-note-dismissed", "1"); } catch (e) {}
+  });
+})();
 
 /* ===== התחלה ===== */
 setSelected(todayHebrew(), true);
