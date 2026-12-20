@@ -288,7 +288,7 @@
 
   <!-- ===== מסך ראשי ===== -->
   <main id="view-home" class="view active">
-    <section class="setup-note" id="setup-note" hidden aria-label="הערה על כפתורי הדפדפן">
+    <section class="setup-note" id="setup-note" aria-label="הערה על כפתורי הדפדפן">
       <h2>רגע לפני שמתחילים</h2>
       <p>ברוב הטלפונים ההגדרה «פתח קישורים נתמכים» של גוגל פוטוס דלוקה כברירת מחדל. במצב הזה כפתורי הדפדפן לא יעזרו, כי הם ייפתחו באפליקציית פוטוס והחיפוש ייזרק, ורק כפתורי האפליקציה עובדים, עם הדבקה בשורת החיפוש.</p>
       <p>מי שרוצה גם את כפתורי הדפדפן צריך לכבות את ההגדרה פעם אחת. ככה עושים את זה:</p>
@@ -302,7 +302,7 @@
       <p>שמות התפריטים משתנים קצת בין יצרנים, אז המסלול המדויק אצלך עשוי להיראות מעט אחרת. אם שלב אחד לא מופיע בדיוק בשם הזה, חפשו שם דומה במסך של גוגל פוטוס.</p>
       <p>ומי שלא רוצה לגעת בהגדרות בכלל לא חייב. כפתורי האפליקציה עובדים גם כשההגדרה דלוקה, רק מדביקים את התאריך בשורת החיפוש.</p>
       <div class="setup-actions">
-        <button type="button" id="dismiss-setup">הבנתי, הסתר את ההודעה</button>
+        <button type="button" id="dismiss-setup">הבנתי, סגור לפעם הזאת</button>
       </div>
     </section>
     <section class="hero" aria-label="התאריך הנבחר">
@@ -886,15 +886,13 @@ function handleAppButtonClick(event){
 document.getElementById("cards").addEventListener("click", handleAppButtonClick);
 document.getElementById("hero-actions").addEventListener("click", handleAppButtonClick);
 
-/* ===== הודעת ההגדרה, עם סגירה שנשמרת במכשיר ===== */
+/* ===== הודעת ההגדרה: מופיעה בכל כניסה, הסגירה תקפה לפתיחה הזאת בלבד ===== */
 (function(){
   var note = document.getElementById("setup-note");
-  var dismissed = false;
-  try { dismissed = localStorage.getItem("setup-note-dismissed") === "1"; } catch (e) {}
-  if (!dismissed) note.hidden = false;
+  /* מוחקים סימון ישן מגרסה קודמת, כדי שגם מי שכבר לחץ "הבנתי" יראה את ההודעה שוב */
+  try { localStorage.removeItem("setup-note-dismissed"); } catch (e) {}
   document.getElementById("dismiss-setup").addEventListener("click", function(){
     note.hidden = true;
-    try { localStorage.setItem("setup-note-dismissed", "1"); } catch (e) {}
   });
 })();
 
